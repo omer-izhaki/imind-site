@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Play iMind with me</title>
+<meta name="description" content="Short puzzles, new every day.">
+<meta property="og:title" content="iMind">
+<meta property="og:description" content="Short puzzles, new every day. חידות קצרות, חדשות בכל יום.">
+<meta property="og:image" content="https://omer-izhaki.github.io/imind-site/icon.png">
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; min-height: 100svh; display: grid; align-content: center; justify-items: center; gap: 1.25rem; padding: 2rem 1.25rem; font: 1.1rem/1.5 system-ui, sans-serif; text-align: center; color: #fff; background: #2747d9; }
+img { width: 8rem; height: 8rem; border-radius: 1.8rem; }
+h1 { margin: 0; font-size: 2rem; line-height: 1.15; } p { margin: 0; max-width: 24rem; }
+#code { display: flex; gap: .5rem; direction: ltr; } #code span { width: 3.4rem; padding: .7rem 0; border-radius: .7rem; font-size: 2rem; font-weight: 700; color: #2747d9; background: #fff; }
+#open { display: block; width: 100%; max-width: 22rem; padding: 1rem; border-radius: 1rem; font-weight: 700; text-decoration: none; color: #10172a; background: #fff; }
+#open:focus-visible { outline: 3px solid #10172a; outline-offset: 3px; }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<img src="icon.png" alt="">
+<h1 id="title">Play iMind with me</h1>
+<div id="code" hidden></div>
+<p id="line">Short puzzles, new every day.</p>
+<a id="open" href="imind://open/friends">Open iMind</a>
+<p id="get">No iMind yet? It is on its way to the App Store, for iPhone and iPad.</p>
+<script>
+// Nothing is stored or sent. The part after # stays in this browser.
+var room = /^#room\/(\d{4})$/.exec(location.hash), he = /^(he|iw)/.test(navigator.language || '');
+var words = he
+  ? { friend: 'בואו לשחק ב-iMind', duel: 'הזמינו אתכם לדו-קרב', line: 'חידות קצרות, חדשות בכל יום.', wait: 'פתחו את iMind כדי להיכנס לחדר. אפשר גם להקליד את הקוד באפליקציה.', open: 'לפתוח את iMind', enter: 'להיכנס לחדר', get: 'עוד אין לכם iMind? בקרוב ב-App Store, לאייפון ולאייפד.' }
+  : { friend: 'Play iMind with me', duel: 'You are invited to a duel', line: 'Short puzzles, new every day.', wait: 'Open iMind to enter the room. You can also type the code in the app.', open: 'Open iMind', enter: 'Enter the room', get: 'No iMind yet? It is on its way to the App Store, for iPhone and iPad.' };
+var at = function (id) { return document.getElementById(id); };
+if (he) { document.documentElement.lang = 'he'; document.documentElement.dir = 'rtl'; }
+document.title = at('title').textContent = room ? words.duel : words.friend;
+at('line').textContent = room ? words.wait : words.line;
+at('open').textContent = room ? words.enter : words.open;
+at('get').textContent = words.get;
+if (room) {
+  at('open').href = 'imind://open/room/' + room[1];
+  room[1].split('').forEach(function (d) { var s = document.createElement('span'); s.textContent = d; at('code').appendChild(s); });
+  at('code').hidden = false;
+}
+addEventListener('hashchange', function () { location.reload(); });
+</script>
+</body>
+</html>
